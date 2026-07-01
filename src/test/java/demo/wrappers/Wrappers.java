@@ -39,6 +39,19 @@ public class Wrappers {
         wait.until(ExpectedConditions.elementToBeClickable(locator)).click();
     }
 
+    public void pressCtrlEnter(By locator) {
+        wait.until(ExpectedConditions.visibilityOfElementLocated(locator)).sendKeys(Keys.chord(Keys.CONTROL, Keys.ENTER));
+    }
+
+    public void searchProduct(By locator, String product) {
+        WebElement searchBox = wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
+        searchBox.clear();
+        searchBox.sendKeys(product);
+        searchBox.sendKeys(Keys.ENTER);
+    }
+
+    
+
     // ENTER
     public void pressEnter(By locator) {
         wait.until(ExpectedConditions.visibilityOfElementLocated(locator)).sendKeys(Keys.ENTER);
